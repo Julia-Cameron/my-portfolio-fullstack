@@ -76,7 +76,7 @@ Contact page. Regular users cannot read them, to protect message privacy.
 | `npm run build` | Create a production build in `dist/`. |
 | `npm run preview` | Preview the production build locally. Run `npm run build` first. |
 | `npm run lint` | Run ESLint across the project. |
-| `npm test` | Run the frontend unit tests. |
+| `npm test` | Run the education-sorting unit tests and the Home component tests. |
 | `npm run test:e2e` | Run Cypress end-to-end tests, recording a video and saving test screenshots. Start the Vite dev server at `http://127.0.0.1:4173` first. |
 
 Cypress evidence is written to `cypress/videos/` and `cypress/screenshots/`. For a
