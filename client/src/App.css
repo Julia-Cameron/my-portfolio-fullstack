@@ -188,6 +188,12 @@ button:focus-visible {
   text-align: center;
 }
 
+.hero-note {
+  color: var(--text-main);
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
 .hero-buttons {
   display: flex;
   gap: 15px;

@@ -2,6 +2,8 @@ describe('Portfolio public experience', () => {
     it('navigates from the home page to About and reveals a skill group', () => {
         cy.visit('/');
         cy.contains('h1', 'Welcome to my portfolio').should('be.visible');
+        cy.contains('p', 'Thanks for visiting! Explore my projects and feel free to connect with me.')
+            .should('be.visible');
         cy.contains('a.nav-link', 'About').click();
         cy.location('pathname').should('equal', '/about');
         cy.contains('h1', 'About Me: Julia Cameron').should('be.visible');
