@@ -19,4 +19,10 @@ export default defineConfig([
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },
+  {
+    files: ['cypress/**/*.cy.js'],
+    languageOptions: {
+      globals: { ...globals.mocha, cy: 'readonly' },
+    },
+  },
 ])
