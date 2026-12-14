@@ -44,13 +44,25 @@ jobs:
         working-directory: client
 
       - name: Run Cypress end-to-end tests
-        uses: cypress-io/github-action@v6
-        with:
-          working-directory: client
-          install: false
-          start: npm run dev -- --host 127.0.0.1 --port 4173
-          wait-on: http://127.0.0.1:4173
-          command: npm run test:e2e
+        working-directory: client
+        run: |
+          npm run dev -- --host 127.0.0.1 --port 4173 > vite.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then
+              break
+            fi
+            sleep 1
+          done
+
+          if ! curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then
+            cat vite.log
+            exit 1
+          fi
+
+          npm run test:e2e
 
       - name: Upload Cypress evidence
         if: always()
