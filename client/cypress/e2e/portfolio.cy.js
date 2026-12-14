@@ -4,6 +4,16 @@ describe('Portfolio public experience', () => {
         cy.contains('h1', 'Welcome to my portfolio').should('be.visible');
         cy.contains('p', 'Thanks for visiting! Explore my projects and feel free to connect with me.')
             .should('be.visible');
+        cy.get('.hero-subtitle').then(introduction => {
+            const view = introduction[0].ownerDocument.defaultView;
+            const introStyle = view.getComputedStyle(introduction[0]);
+            cy.get('.hero-note').should(note => {
+                const noteStyle = view.getComputedStyle(note[0]);
+                expect(noteStyle.color).to.equal(introStyle.color);
+                expect(noteStyle.fontSize).to.equal(introStyle.fontSize);
+                expect(noteStyle.fontFamily).to.equal(introStyle.fontFamily);
+            });
+        });
         cy.contains('a.nav-link', 'About').click();
         cy.location('pathname').should('equal', '/about');
         cy.contains('h1', 'About Me: Julia Cameron').should('be.visible');

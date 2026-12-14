@@ -180,17 +180,19 @@ button:focus-visible {
     0 0 22px rgba(56, 189, 248, 0.2);
 }
 
-.hero-subtitle {
+.hero-subtitle,
+.hero-note {
   font-size: 1.2rem;
   color: var(--text-muted);
-  margin: 80px 0 40px 0;
   line-height: 1.6;
   text-align: center;
 }
 
+.hero-subtitle {
+  margin: 80px 0 40px 0;
+}
+
 .hero-note {
-  color: var(--text-main);
-  line-height: 1.6;
   margin-bottom: 24px;
 }
 
