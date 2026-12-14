@@ -22,7 +22,7 @@ export default defineConfig([
   {
     files: ['cypress/**/*.cy.js'],
     languageOptions: {
-      globals: { ...globals.mocha, cy: 'readonly' },
+      globals: { ...globals.mocha, cy: 'readonly', expect: 'readonly' },
     },
   },
 ])

@@ -83,6 +83,7 @@ Cypress evidence is written to `cypress/videos/` and `cypress/screenshots/`. For
 local run, start Vite with `npm run dev -- --host 127.0.0.1 --port 4173` in one
 terminal, then run `npm run test:e2e` in another. The contact-form E2E test stubs
 the API and email requests so it does not create database records or send real email.
+The browser tests also check navigation, headings, and page overflow at phone widths.
 
 ## Technology
 
