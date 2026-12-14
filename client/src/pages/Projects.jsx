@@ -274,7 +274,7 @@ function Projects({ session }) {
 
                         <h2 className="project-title">{project.title}</h2>
                         {originalImages[project.imageKey] && (
-                            <img src={originalImages[project.imageKey]} alt={project.title} className="project-image" />
+                            <img src={originalImages[project.imageKey]} alt={project.title} className="project-image" loading="lazy" decoding="async" />
                         )}
                         <p className="project-description">{project.description}</p>
                         {project.role && <p className="project-role"><strong>Role:</strong> {project.role}</p>}

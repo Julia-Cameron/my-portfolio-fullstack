@@ -22,7 +22,8 @@
   "scripts": {
     "client": "npm --prefix ../client run dev",
     "server": "nodemon server.js",
-    "dev": "concurrently \"npm run client\" \"npm run server\""
+    "dev": "concurrently \"npm run client\" \"npm run server\"",
+    "test": "node --test"
   },
   "name": "mern_skeleton",
   "version": "1.0.0",

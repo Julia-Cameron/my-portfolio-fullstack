@@ -83,6 +83,16 @@ Qualification records can include optional education-card details such as study 
 institution, academic standing, relevant courses, activities, and a link. Existing
 qualification records remain valid without these fields.
 
+## Backend tests
+
+Run the backend unit and API tests from the `server` folder:
+
+```bash
+npm test
+```
+
+These tests use isolated stubs and do not require a live MongoDB database.
+
 ## Frontend scripts
 
 Run these from the `client` directory, or prefix them with `npm --prefix ../client` from the `server` folder.
